@@ -1,0 +1,31 @@
+@model DireDawaRealEstate.Models.Property
+@{
+    ViewData["Title"] = Model?.Title ?? "Property Details";
+}
+
+<h2>@Model.Title</h2>
+<p><strong>Status:</strong> @Model.Status</p>
+
+<div class="row">
+    <div class="col-md-8">
+        @if (Model.Images?.Any() == true)
+        {
+            foreach (var img in Model.Images)
+            {
+                <img src="@img.ImageUrl" class="img-fluid mb-2" style="max-height:300px;object-fit:cover;" />
+            }
+        }
+        else
+        {
+            <img src="/images/placeholder.png" class="img-fluid" />
+        }
+
+        <h4>Details</h4>
+        <p>@Model.Description</p>
+    </div>
+    <div class="col-md-4">
+        <a asp-action="VerifyProperty" asp-route-id="@Model.Id" class="btn btn-warning mb-2">Verify Property</a>
+        <a asp-action="LegalRegistration" asp-route-propertyId="@Model.Id" class="btn btn-secondary mb-2">Add Legal Document</a>
+        <a asp-action="ViewComments" asp-route-propertyId="@Model.Id" class="btn btn-info">View Comments</a>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@model DireDawaRealEstate.ViewModels.PropertyVerificationViewModel
+@{
+    ViewData["Title"] = "Verify Property";
+}
+
+<h2>Verify Property - @Model.PropertyTitle</h2>
+
+<form asp-action="VerifyProperty" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="PropertyId" />
+
+    <div class="mb-3 form-check">
+        <input asp-for="IsVerified" class="form-check-input" />
+        <label asp-for="IsVerified" class="form-check-label">Mark as verified</label>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="VerificationNotes" class="form-label"></label>
+        <textarea asp-for="VerificationNotes" class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-primary">Save Verification</button>
+</form>

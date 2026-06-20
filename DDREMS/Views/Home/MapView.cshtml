@@ -1,0 +1,12 @@
+@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Map View";
+}
+
+<h2>Map View</h2>
+<p>Properties (latitude / longitude):</p>
+<ul>
+@foreach(var p in Model) {
+    <li>@p.Title - @p.Address (@p.Latitude, @p.Longitude)</li>
+}
+</ul>

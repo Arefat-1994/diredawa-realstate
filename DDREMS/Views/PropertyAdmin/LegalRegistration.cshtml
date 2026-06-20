@@ -1,0 +1,50 @@
+@model DireDawaRealEstate.ViewModels.LegalRegistrationViewModel
+@{
+    ViewData["Title"] = "Legal Registration";
+}
+
+<h2>Legal Registration</h2>
+
+<form asp-action="LegalRegistration" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="PropertyId" />
+
+    <div class="mb-3">
+        <label asp-for="DocumentType" class="form-label"></label>
+        <input asp-for="DocumentType" class="form-control" />
+        <span asp-validation-for="DocumentType" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DocumentNumber" class="form-label"></label>
+        <input asp-for="DocumentNumber" class="form-control" />
+        <span asp-validation-for="DocumentNumber" class="text-danger"></span>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="IssueDate" class="form-label"></label>
+            <input asp-for="IssueDate" class="form-control" type="date" />
+            <span asp-validation-for="IssueDate" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="ExpiryDate" class="form-label"></label>
+            <input asp-for="ExpiryDate" class="form-control" type="date" />
+            <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="IssuingAuthority" class="form-label"></label>
+        <input asp-for="IssuingAuthority" class="form-control" />
+        <span asp-validation-for="IssuingAuthority" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DocumentFile" class="form-label"></label>
+        <input asp-for="DocumentFile" type="file" class="form-control" />
+        <span asp-validation-for="DocumentFile" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary">Upload</button>
+</form>

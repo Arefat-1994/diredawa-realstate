@@ -1,0 +1,179 @@
+@model List<DireDawaRealEstate.Models.Property>
+@{
+    ViewData["Title"] = "Home - Dire Dawa Real Estate";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <h1 class="display-4">Find Your Dream Property in Dire Dawa</h1>
+                <p class="lead">The most trusted real estate platform in Dire Dawa with verified properties and secure transactions.</p>
+                <a asp-controller="Home" asp-action="Properties" class="btn btn-primary btn-lg">Browse Properties</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@ViewBag.Statistics.TotalProperties</h3>
+                    <p>Total Properties</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@ViewBag.Statistics.AvailableProperties</h3>
+                    <p>Available Properties</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@ViewBag.Statistics.TotalTransactions</h3>
+                    <p>Successful Transactions</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3>@ViewBag.Statistics.HappyCustomers</h3>
+                    <p>Happy Customers</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="mt-5 mb-4">Featured Properties</h2>
+    <div class="row">
+        @foreach (var property in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card property-card">
+                    @if (property.Images?.Any() == true)
+                    {
+                        <img src="@property.Images.First().ImageUrl" class="card-img-top" alt="@property.Title">
+                    }
+                    else
+                    {
+                        <img src="~/images/default-property.jpg" class="card-img-top" alt="Default Property">
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@property.Title</h5>
+                        <p class="card-text">
+                            <i class="fas fa-map-marker-alt"></i> @property.Address
+                        </p>
+                        <p class="card-text">
+                            @if (property.RentPerMonth.HasValue)
+                            {
+                                <span class="badge badge-success">For Rent: @property.RentPerMonth.Value.ToString("C")/month</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">For Sale: @property.Price.ToString("C")</span>
+                            }
+                        </p>
+                        <div class="property-features">
+                            @if (property.Bedrooms.HasValue)
+                            {
+                                <span><i class="fas fa-bed"></i> @property.Bedrooms bd</span>
+                            }
+                            @if (property.Bathrooms.HasValue)
+                            {
+                                <span><i class="fas fa-bath"></i> @property.Bathrooms ba</span>
+                            }
+                            @if (property.SquareMeters.HasValue)
+                            {
+                                <span><i class="fas fa-ruler-combined"></i> @property.SquareMeters sqm</span>
+                            }
+                        </div>
+                        <a asp-controller="Home" asp-action="PropertyDetails" asp-route-id="@property.Id" class="btn btn-outline-primary btn-sm mt-2">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12 text-center">
+            <h3>Why Choose Dire Dawa Real Estate?</h3>
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        <h4>Secure Transactions</h4>
+                        <p>All transactions are secured with legal documentation and payment protection.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-check-circle fa-3x text-success"></i>
+                        <h4>Verified Properties</h4>
+                        <p>Every property is physically verified by our team before listing.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <i class="fas fa-headset fa-3x text-info"></i>
+                        <h4>24/7 Support</h4>
+                        <p>Our support team is always ready to help you with any queries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .property-card {
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .property-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .feature-box {
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            margin: 10px 0;
+        }
+
+            .feature-box i {
+                margin-bottom: 20px;
+            }
+    </style>
+}
